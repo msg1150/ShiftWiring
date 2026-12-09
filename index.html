@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae0">
+  <meta name="description" content="하나의 배선판으로 낮과 밤의 전기를 연결하는 회전 퍼즐">
+  <title>교대 배선</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./game/app.mjs"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>교대 배선</h1>
+        <p>한 배선판에서 타일을 돌려 낮과 밤의 전기를 서로 다른 길로 보내세요.</p>
+      </div>
+    </header>
+
+    <nav class="level-picker" aria-label="문제 선택">
+      <div class="level-group">
+        <h2>튜토리얼</h2>
+        <div class="level-buttons" id="tutorial-buttons"></div>
+      </div>
+      <div class="level-group">
+        <h2>문제</h2>
+        <div class="level-buttons" id="puzzle-buttons"></div>
+      </div>
+    </nav>
+
+    <main class="play-area">
+      <section class="panel board-panel" aria-labelledby="room-name">
+        <div class="room-heading">
+          <div>
+            <p class="room-index" id="room-index"></p>
+            <h2 id="room-name"></h2>
+          </div>
+          <span class="board-size" id="board-size"></span>
+        </div>
+        <p class="room-note" id="room-note"></p>
+        <div class="phase-controls" role="group" aria-label="시간대 선택">
+          <button class="phase-button" data-phase="day" type="button" aria-pressed="true">
+            <span class="phase-icon" aria-hidden="true">☀</span>
+            <span>낮</span>
+            <span class="phase-result"></span>
+          </button>
+          <button class="phase-button" data-phase="night" type="button" aria-pressed="false">
+            <span class="phase-icon" aria-hidden="true">☾</span>
+            <span>밤</span>
+            <span class="phase-result"></span>
+          </button>
+        </div>
+        <p class="separation-status" id="separation-status" role="status">
+          <strong>경로 분리</strong>
+          <span id="separation-result"></span>
+        </p>
+
+        <div class="board-shell" id="board-shell" data-phase="day">
+          <div class="board" id="board" role="group" aria-label="회전 배선판"></div>
+        </div>
+        <div class="board-footer">
+          <p class="phase-message" id="phase-message" role="status"></p>
+          <span class="move-count">회전 <strong id="moves">0</strong>회</span>
+        </div>
+        <div class="board-actions">
+          <div class="clear-actions" id="clear-actions" hidden>
+            <span class="clear-badge" id="clear-text" role="status"></span>
+            <button class="next-button" id="next" type="button">다음 문제 <span aria-hidden="true">→</span></button>
+          </div>
+          <button class="reset-button" id="reset" type="button">다시 배치</button>
+        </div>
+      </section>
+
+      <aside class="panel goals-panel" aria-labelledby="goals-title">
+        <div class="goals-heading">
+          <h2 id="goals-title">연결 목표</h2>
+          <span class="goals-phase" id="goals-phase" data-phase="day"></span>
+        </div>
+        <div id="goals"></div>
+        <details class="help">
+          <summary>조작과 판정</summary>
+          <ul>
+            <li>타일을 누르면 시계 방향으로 90도 회전합니다.</li>
+            <li>낮과 밤은 같은 배선판을 씁니다. 두 시간대의 장치 조건과 경로 분리 조건을 모두 만족하세요.</li>
+            <li>낮과 밤의 전기가 한 타일에 모두 닿으면 공유입니다. 공유 칸은 ×로 표시됩니다.</li>
+            <li>햇빛이나 달 표시가 붙은 차단기는 해당 시간대에만 열립니다.</li>
+            <li>필수 장치는 모두 켜지고 금지 장치는 모두 꺼져 있어야 합니다. 끝이 막힌 가지는 전기가 흐른 칸만 경로 분리 판정에 포함됩니다.</li>
+          </ul>
+        </details>
+      </aside>
+    </main>
+    <noscript><p>게임을 실행하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </div>
+</body>
+</html>
